@@ -3,11 +3,11 @@
 namespace Contributte\Invoice\Templates;
 
 use Contributte\Invoice\Data\IOrder;
+use Contributte\Invoice\SvgPdf\Color;
+use Contributte\Invoice\SvgPdf\SvgPdfRenderer;
 use Contributte\Invoice\Templates\Template\ParaisoTemplateObject;
 use Contributte\Invoice\Templates\Translator\ITranslator;
 use Contributte\Invoice\Templates\Translator\ParaisoTemplateTranslator;
-use WebChemistry\SvgPdf\Pdf\Color;
-use WebChemistry\SvgPdf\PdfSvg;
 
 class ParaisoTemplate extends Template
 {
@@ -19,9 +19,9 @@ class ParaisoTemplate extends Template
 
 	public function __construct(?ITranslator $translator = null)
 	{
-		$renderer = new PdfSvg();
-		$renderer->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Regular.php')
-			->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Bold.php', 'bold');
+		$renderer = new SvgPdfRenderer();
+		$renderer->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Regular.json')
+			->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Bold.json', 'bold');
 
 		$this->colors = [
 			'text' => Color::fromString('#141618'),
