@@ -3,7 +3,7 @@
 use Contributte\Invoice\Data\Extension\IDiscount;
 use Contributte\Invoice\Data\Extension\IPriceWithTax;
 use Contributte\Invoice\Templates\Template\ParaisoTemplateObject;
-use WebChemistry\SvgPdf\Utility\TemplateUtility;
+use Contributte\Invoice\SvgPdf\Template\TemplateHelper;
 
 /** @var $template ParaisoTemplateObject */
 $order = $template->getOrder();
@@ -20,20 +20,20 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
         p { margin: 0; }
 	</style>
 	<!-- Header Text -->
-	<text font-size="136" x="1678" y="206" fill="<?= $this->colors['text'] ?>" font-weight="bold" text-anchor="start"><?= TemplateUtility::escape($template->translate('Invoice')) ?></text>
+	<text font-size="136" x="1678" y="206" fill="<?= $this->colors['text'] ?>" font-weight="bold" text-anchor="start"><?= TemplateHelper::escape($template->translate('Invoice')) ?></text>
 	<!-- / Header Text -->
 
 
 	<!-- Invoice From -->
-	<?php $y = TemplateUtility::multiplier(206 - 43, 55 + 4); ?>
+	<?php $y = TemplateHelper::multiplier(206 - 43, 55 + 4); ?>
 	<?php foreach ($template->getInvoiceFrom() as $i => $item): ?>
 
 		<?php if ($i < 2): ?>
-			<text font-size="<?= $i === 1 ? 67 : 50 ?>" x="176" y="<?= $y->additional($i === 1 ? 17 : 0) ?>" fill="<?= $this->colors['text'] ?>" <?php if ($i === 1) echo 'font-weight="bold"'; ?> text-anchor="start"><?= TemplateUtility::escape($item) ?></text>
+			<text font-size="<?= $i === 1 ? 67 : 50 ?>" x="176" y="<?= $y->additional($i === 1 ? 17 : 0) ?>" fill="<?= $this->colors['text'] ?>" <?php if ($i === 1) echo 'font-weight="bold"'; ?> text-anchor="start"><?= TemplateHelper::escape($item) ?></text>
 		<?php endif; ?>
 
 		<?php if ($i >= 2): ?>
-			<text font-size="40" x="176" y="<?= $y->additional(-10) ?>" fill="<?= $this->colors['text'] ?>" text-anchor="start"><?= TemplateUtility::escape($item) ?></text>
+			<text font-size="40" x="176" y="<?= $y->additional(-10) ?>" fill="<?= $this->colors['text'] ?>" text-anchor="start"><?= TemplateHelper::escape($item) ?></text>
 		<?php endif; ?>
 
 	<?php endforeach; ?>
@@ -41,68 +41,68 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 
 
 	<!-- Invoice To -->
-	<?php $y = TemplateUtility::multiplier(587, 55 + 4); ?>
+	<?php $y = TemplateHelper::multiplier(587, 55 + 4); ?>
 	<?php foreach ($template->getInvoiceTo() as $i => $item): ?>
 
 		<?php if ($i < 2): ?>
-			<text font-size="<?= $i === 1 ? 67 : 50 ?>" x="176" y="<?= $y->additional($i === 1 ? 17 : 0) ?>" fill="<?= $this->colors['text'] ?>" <?php if ($i === 1) echo 'font-weight="bold"'; ?> text-anchor="start"><?= TemplateUtility::escape($item) ?></text>
+			<text font-size="<?= $i === 1 ? 67 : 50 ?>" x="176" y="<?= $y->additional($i === 1 ? 17 : 0) ?>" fill="<?= $this->colors['text'] ?>" <?php if ($i === 1) echo 'font-weight="bold"'; ?> text-anchor="start"><?= TemplateHelper::escape($item) ?></text>
 		<?php endif; ?>
 
 		<?php if ($i >= 2): ?>
-			<text font-size="40" x="176" y="<?= $y->additional(-10) ?>" fill="<?= $this->colors['text'] ?>" text-anchor="start"><?= TemplateUtility::escape($item) ?></text>
+			<text font-size="40" x="176" y="<?= $y->additional(-10) ?>" fill="<?= $this->colors['text'] ?>" text-anchor="start"><?= TemplateHelper::escape($item) ?></text>
 		<?php endif; ?>
 
 	<?php endforeach; ?>
 	<!-- / Invoice To -->
 
 	<!-- Invoice Date-->
-	<?php $y = TemplateUtility::multiplier(587, 55 + 4); ?>
+	<?php $y = TemplateHelper::multiplier(587, 55 + 4); ?>
 	<?php foreach ($template->getInvoiceInfo() as $item): ?>
-	<text font-size="50" x="1678" y="<?= $y ?>" fill="<?= $this->colors['lightText'] ?>" text-anchor="start"><?= TemplateUtility::escape($item) ?></text>
+	<text font-size="50" x="1678" y="<?= $y ?>" fill="<?= $this->colors['lightText'] ?>" text-anchor="start"><?= TemplateHelper::escape($item) ?></text>
 	<?php endforeach; ?>
 	<!-- / Invoice Date -->
 
 
 	<!-- Total Due -->
-	<text font-size="67" x="1678" y="878" fill="<?= $this->colors['totalDue'] ?>" text-anchor="start"><?= TemplateUtility::escape($template->translate('Total price')) ?>:</text>
-	<text font-size="67" x="1678" y="959" fill="<?= $this->colors['primary'] ?>" font-weight="bold" text-anchor="start"><?= TemplateUtility::escape($order->getTotalPrice()) ?></text>
+	<text font-size="67" x="1678" y="878" fill="<?= $this->colors['totalDue'] ?>" text-anchor="start"><?= TemplateHelper::escape($template->translate('Total price')) ?>:</text>
+	<text font-size="67" x="1678" y="959" fill="<?= $this->colors['primary'] ?>" font-weight="bold" text-anchor="start"><?= TemplateHelper::escape($order->getTotalPrice()) ?></text>
 	<!-- / Total Due -->
 
 	<rect x="0" y="1133" width="2480" height="5" fill="<?= $this->colors['primary'] ?>" />
 
-	<text font-size="42" x="176" y="1190" fill="<?= $this->colors['primary'] ?>"><?= TemplateUtility::escape($template->translate('Item description')) ?></text>
-	<text font-size="42" x="1231" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateUtility::escape($template->translate('Unit price')) ?></text>
-	<text font-size="42" x="1680" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateUtility::escape($template->translate('Quantity')) ?></text>
-	<text font-size="42" x="2174" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateUtility::escape($template->translate('Total')) ?></text>
+	<text font-size="42" x="176" y="1190" fill="<?= $this->colors['primary'] ?>"><?= TemplateHelper::escape($template->translate('Item description')) ?></text>
+	<text font-size="42" x="1231" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateHelper::escape($template->translate('Unit price')) ?></text>
+	<text font-size="42" x="1680" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateHelper::escape($template->translate('Quantity')) ?></text>
+	<text font-size="42" x="2174" y="1190" fill="<?= $this->colors['primary'] ?>" text-anchor="middle"><?= TemplateHelper::escape($template->translate('Total')) ?></text>
 
-	<?php $y = TemplateUtility::multiplier(1278, 29 + 100, false); ?>
+	<?php $y = TemplateHelper::multiplier(1278, 29 + 100, false); ?>
 	<?php foreach ($order->getItems() as $item): ?>
 	<switch>
 		<foreignObject x="176" y="<?= $y ?>" width="800" height="200" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:32px;color:#5f6f73"><?= TemplateUtility::escape($item->getName()) ?></p>
+			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:32px;color:#5f6f73"><?= TemplateHelper::escape($item->getName()) ?></p>
 		</foreignObject>
-		<text font-size="32" x="176" y="<?= $y ?>" fill="#5f6f73" data-pdf-border="0" data-pdf-width="800"><?= TemplateUtility::escape($item->getName()) ?></text>
+		<text font-size="32" x="176" y="<?= $y ?>" fill="#5f6f73" data-pdf-border="0" data-pdf-width="800"><?= TemplateHelper::escape($item->getName()) ?></text>
 	</switch>
 
 	<switch>
 		<foreignObject x="1031" y="<?= $y ?>" width="400" height="200" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;color:#5f6f73;text-align:center;"><?= TemplateUtility::escape($item->getQuantity()) ?></p>
+			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;color:#5f6f73;text-align:center;"><?= TemplateHelper::escape($item->getQuantity()) ?></p>
 		</foreignObject>
-		<text font-size="42" x="1031" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="400"><?= TemplateUtility::escape($item->getUnitPrice()) ?></text>
+		<text font-size="42" x="1031" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="400"><?= TemplateHelper::escape($item->getUnitPrice()) ?></text>
 	</switch>
 
 	<switch>
 		<foreignObject x="1580" y="<?= $y ?>" width="200" height="200" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-		<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;color:#5f6f73;text-align:center;"><?= TemplateUtility::escape($item->getQuantity()) ?></p>
+		<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;color:#5f6f73;text-align:center;"><?= TemplateHelper::escape($item->getQuantity()) ?></p>
 		</foreignObject>
-		<text font-size="42" x="1580" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="200"><?= TemplateUtility::escape($item->getQuantity()) ?></text>
+		<text font-size="42" x="1580" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="200"><?= TemplateHelper::escape($item->getQuantity()) ?></text>
 	</switch>
 
 	<switch>
 		<foreignObject x="1974" y="<?= $y ?>" width="400" height="200" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;text-align:center;color:#5f6f73"><?= TemplateUtility::escape($item->getTotalPrice()) ?></p>
+			<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;text-align:center;color:#5f6f73"><?= TemplateHelper::escape($item->getTotalPrice()) ?></p>
 		</foreignObject>
-		<text font-size="42" x="1974" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="400"><?= TemplateUtility::escape($item->getTotalPrice()) ?></text>
+		<text font-size="42" x="1974" y="<?= $y ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="400"><?= TemplateHelper::escape($item->getTotalPrice()) ?></text>
 	</switch>
 
 	<?php $y->increment(); endforeach; ?>
@@ -113,30 +113,30 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 	<?php $adjust = $y->increment(); ?>
 
 	<?php
-	$y = TemplateUtility::multiplier($adjust, 42 + 30, false);
+	$y = TemplateHelper::multiplier($adjust, 42 + 30, false);
 	?>
 
 	<?php if ($payment instanceof IPriceWithTax): ?>
 		<text font-size="42" x="1593" y="<?= $y; ?>" fill="#5f6f73">Sub Total:</text>
-		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateUtility::escape($payment->getPriceBeforeTax()) ?></text>
+		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateHelper::escape($payment->getPriceBeforeTax()) ?></text>
 
 		<text font-size="42" x="1593" y="<?= $y; ?>" fill="#5f6f73">Tax:</text>
-		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateUtility::escape($payment->getTax()) ?></text>
+		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateHelper::escape($payment->getTax()) ?></text>
 	<?php endif; ?>
 
 	<?php if ($order instanceof IDiscount): ?>
-		<text font-size="42" x="1593" y="<?= $y; ?>" fill="#5f6f73"><?= TemplateUtility::escape($template->translate('Discount')) ?>:</text>
-		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateUtility::escape($order->getDiscount()) ?></text>
+		<text font-size="42" x="1593" y="<?= $y; ?>" fill="#5f6f73"><?= TemplateHelper::escape($template->translate('Discount')) ?>:</text>
+		<text font-size="42" x="2250" y="<?= $y->postIncrement(); ?>" text-anchor="end" fill="#5f6f73"><?= TemplateHelper::escape($order->getDiscount()) ?></text>
 	<?php endif; ?>
 
-	<text font-size="42" x="1593" y="<?= $y; ?>" font-weight="bold" fill="#5f6f73"><?= TemplateUtility::escape($template->translate('Total')) ?></text>
-	<text font-size="42" x="2250" y="<?= $y; ?>" font-weight="bold" text-anchor="end" fill="#5f6f73"><?= TemplateUtility::escape($order->getTotalPrice()) ?></text>
+	<text font-size="42" x="1593" y="<?= $y; ?>" font-weight="bold" fill="#5f6f73"><?= TemplateHelper::escape($template->translate('Total')) ?></text>
+	<text font-size="42" x="2250" y="<?= $y; ?>" font-weight="bold" text-anchor="end" fill="#5f6f73"><?= TemplateHelper::escape($order->getTotalPrice()) ?></text>
 
-	<?php $paymentY = TemplateUtility::multiplier($adjust, 42 + 30); ?>
+	<?php $paymentY = TemplateHelper::multiplier($adjust, 42 + 30); ?>
 	<?php if ($template->getPaymentInfo()): ?>
-		<text font-size="54" x="178" y="<?= $paymentY->additional(12); ?>" color="<?= $this->colors['text'] ?>"><?= TemplateUtility::escape($template->translate('Payment Info')) ?></text>
+		<text font-size="54" x="178" y="<?= $paymentY->additional(12); ?>" color="<?= $this->colors['text'] ?>"><?= TemplateHelper::escape($template->translate('Payment Info')) ?></text>
 		<?php foreach ($template->getPaymentInfo() as $info): ?>
-			<text font-size="42" x="178" y="<?= $paymentY; ?>" fill="#5f6f73"><?= TemplateUtility::escape($info) ?></text>
+			<text font-size="42" x="178" y="<?= $paymentY; ?>" fill="#5f6f73"><?= TemplateHelper::escape($info) ?></text>
 		<?php endforeach; ?>
 	<?php endif; ?>
 
@@ -145,9 +145,9 @@ echo '<?xml version="1.0" encoding="UTF-8"?>';
 	<?php if ($template->getFooter()): ?>
 		<switch>
 			<foreignObject x="640" y="<?= $y + 180 ?>" width="1200" height="200" requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility">
-				<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;text-align:center;color:#5f6f73"><?= TemplateUtility::escape($template->getFooter()) ?></p>
+				<p xmlns="http://www.w3.org/1999/xhtml" style="font-size:42px;text-align:center;color:#5f6f73"><?= TemplateHelper::escape($template->getFooter()) ?></p>
 			</foreignObject>
-			<text font-size="42" x="640" y="<?= $y + 180 ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="1200"><?= TemplateUtility::escape($template->getFooter()) ?></text>
+			<text font-size="42" x="640" y="<?= $y + 180 ?>" fill="#5f6f73" text-anchor="middle" data-pdf-width="1200"><?= TemplateHelper::escape($template->getFooter()) ?></text>
 		</switch>
 	<?php endif; ?>
 

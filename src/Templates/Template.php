@@ -3,20 +3,20 @@
 namespace Contributte\Invoice\Templates;
 
 use Contributte\Invoice\Data\IOrder;
+use Contributte\Invoice\SvgPdf\SvgPdfRenderer;
 use Contributte\Invoice\Templates\Template\TemplateObject;
 use LogicException;
-use WebChemistry\SvgPdf\PdfSvg;
 
 abstract class Template implements ITemplate
 {
 
 	public function __construct(
-		private PdfSvg $renderer,
+		private SvgPdfRenderer $renderer,
 	)
 	{
 	}
 
-	public function getRenderer(): PdfSvg
+	public function getRenderer(): SvgPdfRenderer
 	{
 		return $this->renderer;
 	}
@@ -48,7 +48,7 @@ abstract class Template implements ITemplate
 
 	protected function renderTemplate(IOrder $order): string
 	{
-		return $this->renderer->toPdf($this->renderToSvg($order))->toString();
+		return $this->renderer->render($this->renderToSvg($order));
 	}
 
 }

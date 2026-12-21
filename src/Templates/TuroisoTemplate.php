@@ -3,12 +3,12 @@
 namespace Contributte\Invoice\Templates;
 
 use Contributte\Invoice\Data\IOrder;
+use Contributte\Invoice\SvgPdf\Color;
+use Contributte\Invoice\SvgPdf\SvgPdfRenderer;
 use Contributte\Invoice\Templates\Template\TemplateObject;
 use Contributte\Invoice\Templates\Template\TuroisoTemplateObject;
 use Contributte\Invoice\Templates\Translator\ITranslator;
 use Contributte\Invoice\Templates\Translator\TuroisoTemplateTranslator;
-use WebChemistry\SvgPdf\Pdf\Color;
-use WebChemistry\SvgPdf\PdfSvg;
 
 class TuroisoTemplate extends Template
 {
@@ -20,9 +20,9 @@ class TuroisoTemplate extends Template
 
 	public function __construct(?ITranslator $translator = null)
 	{
-		$renderer = new PdfSvg();
-		$renderer->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Regular.php')
-			->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Bold.php', 'bold');
+		$renderer = new SvgPdfRenderer();
+		$renderer->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Regular.json')
+			->addFont('Montserrat', __DIR__ . '/../../assets/font/Montserrat-Bold.json', 'bold');
 
 		$this->translator = $translator ?? new TuroisoTemplateTranslator();
 

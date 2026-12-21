@@ -7,8 +7,8 @@ use Contributte\Invoice\Data\Extension\IConstantSymbol;
 use Contributte\Invoice\Data\Extension\ISpecificSymbol;
 use Contributte\Invoice\Data\Extension\IVariableSymbol;
 use Contributte\Invoice\Data\IOrder;
+use Contributte\Invoice\SvgPdf\Color;
 use Contributte\Invoice\Templates\Translator\ITranslator;
-use WebChemistry\SvgPdf\Pdf\Color;
 
 class TuroisoTemplateObject extends TemplateObject
 {
